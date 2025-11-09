@@ -1,0 +1,17 @@
+{
+  "name": "module6-group-temp",
+  "version": "1.0.0",
+  "description": "Socket.IO multi-room chat admin features",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node -e \"console.log('No automated tests specified')\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.1.0",
+    "socket.io": "^4.8.1"
+  }
+}

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Module 6 Room Admin</title>
+        <link rel="stylesheet" href="styles.css" />
+    </head>
+    <body>
+        <main class="layout">
+            <section class="column column--left">
+                <header class="header">
+                    <h1>Room Administration</h1>
+                    <p>Lobby, available rooms, and member management all on one page.</p>
+                </header>
+
+                <article class="card">
+                    <h2>Set nickname</h2>
+                    <form id="nickname-form" class="form-stack">
+                        <label>
+                            <span>Nickname</span>
+                            <input type="text" id="nickname-input" maxlength="24" placeholder="socket-fan" required />
+                        </label>
+                        <button type="submit">Save nickname</button>
+                        <p id="nickname-state" class="hint muted">Nickname required before joining rooms.</p>
+                    </form>
+                </article>
+
+                <article class="card">
+                    <h2>Create a room</h2>
+                    <form id="create-room-form" class="form-stack">
+                        <label>
+                            <span>Room name</span>
+                            <input type="text" id="room-name-input" maxlength="32" placeholder="Study group" required />
+                        </label>
+                        <label class="inline">
+                            <input type="checkbox" id="private-room-toggle" />
+                            <span>Private room</span>
+                        </label>
+                        <label>
+                            <span>Password (private only)</span>
+                            <input type="password" id="room-password-input" placeholder="******" />
+                        </label>
+                        <button type="submit">Create &amp; join</button>
+                        <p class="hint muted">Creators become room admins automatically.</p>
+                    </form>
+                </article>
+
+                <article class="card">
+                    <h2>Join a room</h2>
+                    <form id="join-room-form" class="form-stack">
+                        <label>
+                            <span>Room name</span>
+                            <input type="text" id="join-room-input" placeholder="Enter room name" required />
+                        </label>
+                        <label>
+                            <span>Password (if required)</span>
+                            <input type="password" id="join-password-input" placeholder="Room password" />
+                        </label>
+                        <button type="submit">Join room</button>
+                    </form>
+                </article>
+
+                <article class="card">
+                    <h2>Available rooms</h2>
+                    <ul id="rooms-list" class="rooms-list"></ul>
+                </article>
+            </section>
+
+            <section class="column column--right">
+                <article class="card current-room">
+                    <header class="room-header">
+                        <div>
+                            <p class="eyebrow">Current room</p>
+                            <h2 id="current-room-name">Lobby</h2>
+                            <p id="current-room-meta" class="muted">No owner • Public room</p>
+                        </div>
+                        <div class="room-actions">
+                            <button id="leave-room-button" class="secondary">Return to Lobby</button>
+                        </div>
+                    </header>
+                    <div id="room-status" class="status-bar" data-state="info">Choose a nickname to get started.</div>
+                    <h3>Users in this room</h3>
+                    <ul id="room-users-list" class="users-list"></ul>
+                </article>
+
+                <article class="card">
+                    <h2>System log</h2>
+                    <div id="system-log" class="system-log"></div>
+                </article>
+            </section>
+        </main>
+
+        <script src="/socket.io/socket.io.js"></script>
+        <script src="app.js" type="module"></script>
+    </body>
+</html>

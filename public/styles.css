@@ -1,0 +1,226 @@
+:root {
+    font-family: "Segoe UI", Tahoma, sans-serif;
+    color: #0f172a;
+    background-color: #f5f6fb;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 2rem;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
+}
+
+.column {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.header {
+    background: #0f172a;
+    color: #fff;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.15);
+}
+
+.header h1 {
+    margin: 0 0 0.5rem 0;
+}
+
+.card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 16px rgba(15, 23, 42, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.card h2,
+.card h3 {
+    margin: 0;
+}
+
+.form-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    font-weight: 600;
+}
+
+label.inline {
+    flex-direction: row;
+    align-items: center;
+    font-weight: 500;
+}
+
+input[type="text"],
+input[type="password"] {
+    border: 1px solid #cbd5f5;
+    border-radius: 8px;
+    padding: 0.5rem 0.75rem;
+    font-size: 1rem;
+}
+
+button {
+    border: none;
+    border-radius: 999px;
+    padding: 0.55rem 1.25rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    background: #2563eb;
+    color: #fff;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+button.secondary {
+    background: #e2e8f0;
+    color: #0f172a;
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+button:not(:disabled):hover {
+    transform: translateY(-1px);
+}
+
+.hint {
+    font-size: 0.85rem;
+}
+
+.muted {
+    color: #475569;
+}
+
+.small {
+    font-size: 0.85rem;
+}
+
+.rooms-list,
+.users-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.rooms-list__item,
+.users-list__item {
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.rooms-list__item.is-active {
+    border-color: #2563eb;
+    background: #eff4ff;
+}
+
+.room-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.room-name {
+    font-weight: 700;
+    margin: 0;
+}
+
+.user-label {
+    font-weight: 600;
+}
+
+.user-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.room-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.room-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.status-bar {
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    background: #e2e8f0;
+    font-weight: 600;
+}
+
+.status-bar[data-state="warn"] {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.status-bar[data-state="error"] {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.status-bar[data-state="info"] {
+    background: #e0f2fe;
+    color: #075985;
+}
+
+.system-log {
+    height: 260px;
+    overflow-y: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.log-line {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+.log-line.warn {
+    color: #92400e;
+}
+
+.log-line.error {
+    color: #b91c1c;
+}
+
+.log-line.success {
+    color: #166534;
+}
